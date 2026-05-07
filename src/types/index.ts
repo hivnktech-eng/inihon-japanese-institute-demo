@@ -14,6 +14,7 @@ export interface Course {
   title: string;
   level: string;
   description: string;
+  longDescription: string;
   duration: string;
   price: string;
   features: string[];

@@ -80,18 +80,14 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-@layer base {
-  html {
+html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 
-  /* ── Global focus-visible ring ── */
-  *:focus-visible {
-    outline: none;
-    box-shadow: var(--shadow-focus);
-    border-radius: inherit;
+  body {
+    overflow-x: hidden;
   }
-}
 
 /* ── Subtle grid background for hero ── */
 .bg-grid-subtle {

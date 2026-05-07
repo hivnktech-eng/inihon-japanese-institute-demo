@@ -74,7 +74,7 @@ const ChatWidget = () => {
       return "Our courses start from $250. You can see the full pricing on our Courses section!";
     }
     if (input.includes("location") || input.includes("where")) {
-      return "We are located in Shinjuku, Tokyo. We also offer 100% online classes!";
+      return "We are located in Vastrapur, Ahmedabad. We also offer 100% online classes!";
     }
     return "That's a great question! I'll have one of our advisors get back to you shortly. Can I help with anything else?";
   };

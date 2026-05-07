@@ -2,7 +2,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Calendar, User, Tag, Share2, ArrowLeft, Send, Users, Camera } from "lucide-react";
+import { Calendar, User, Tag, Share2, ArrowLeft, Send, Users } from "lucide-react";
 import Container from "../../../components/ui/Container";
 import { instituteData } from "../../../data/data";
 import Button from "../../../components/ui/Button";

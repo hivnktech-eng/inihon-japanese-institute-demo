@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import Container from "../components/ui/Container";
@@ -70,7 +72,10 @@ const Team = () => {
                 Interested in joining our academic board? We are always looking for passionate native instructors.
               </p>
            </div>
-           <button className="text-sm font-bold text-primary-900 hover:text-primary-600 transition-all flex items-center gap-2 group">
+           <button 
+            onClick={() => window.location.href = "#contact"}
+            className="text-sm font-bold text-primary-900 hover:text-primary-600 transition-all flex items-center gap-2 group"
+          >
              View Open Faculty Positions <span className="group-hover:translate-x-1 transition-transform">→</span>
            </button>
         </div>

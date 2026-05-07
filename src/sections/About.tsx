@@ -37,7 +37,7 @@ const About = () => {
               <div className="pt-8 border-t border-neutral-100 flex flex-wrap gap-x-12 gap-y-6">
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-400 block mb-1">Established</span>
-                  <span className="text-lg font-bold text-primary-900">Tokyo, 2011</span>
+                  <span className="text-lg font-bold text-primary-900">Ahmedabad, 2018</span>
                 </div>
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-400 block mb-1">Representing</span>
@@ -81,7 +81,7 @@ const About = () => {
 
             <div className="bg-primary-50 p-8 rounded-2xl border border-primary-100">
               <p className="text-sm text-primary-900/80 leading-relaxed italic">
-                "We don't just teach grammar. We build the confidence required to navigate Japanese society with precision."
+                &quot;We don&apos;t just teach grammar. We build the confidence required to navigate Japanese society with precision.&quot;
               </p>
               <div className="mt-4 flex items-center gap-3">
                  <div className="w-8 h-8 rounded-full bg-primary-900 flex items-center justify-center text-[10px] font-black text-white">日</div>

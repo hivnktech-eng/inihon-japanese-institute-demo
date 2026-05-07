@@ -4,7 +4,6 @@ import React from "react";
 import Link from "next/link";
 import {
   Mail,
-  Phone,
   MapPin,
   ChevronRight,
 } from "lucide-react";
@@ -126,7 +125,7 @@ const Footer = () => {
 
         <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="text-neutral-500 text-xs">
-            <p>&copy; {new Date().getFullYear()} {name}. Tokyo, Japan. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} {name}. Ahmedabad, India. All rights reserved.</p>
           </div>
           
           <div className="flex items-center gap-8">

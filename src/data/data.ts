@@ -7,17 +7,17 @@ export const instituteData: InstituteData = {
   mission: "To empower students with the language skills and cultural insights necessary to succeed in Japan and the global Japanese-speaking community.",
   vision: "To be the leading global center for Japanese language education, bridging cultures and creating opportunities for lifelong learning.",
   contact: {
-    email: "info@inihon.com",
-    phone: "+81 3-1234-5678",
-    address: "1-2-3 Shinjuku, Tokyo, Japan 160-0022",
-    mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.8280303808788!2d139.701334!3d35.6894875!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188cd05758296d%3A0x3e12368615392e2b!2sShinjuku%20Station!5e0!3m2!1sen!2sjp!4v1625123456789!5m2!1sen!2sjp"
+    email: "admissions@inihon.in",
+    phone: "+91 79 4000 0000",
+    address: "3rd Floor, Silicon Valley, Vastrapur, Ahmedabad, Gujarat 380015, India",
+    mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.697921319323!2d72.52220437590824!3d23.0348784158482!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e84966601f0a1%3A0x6b2e04e76d915993!2sSilicon%20Valley!5e0!3m2!1sen!2sin!4v1715000000000!5m2!1sen!2sin"
   },
   socialLinks: {
-    facebook: "https://facebook.com/inihon",
-    twitter: "https://twitter.com/inihon",
-    instagram: "https://instagram.com/inihon",
-    linkedin: "https://linkedin.com/company/inihon",
-    youtube: "https://youtube.com/inihon"
+    facebook: "https://facebook.com/inihon.india",
+    twitter: "https://twitter.com/inihon_india",
+    instagram: "https://instagram.com/inihon_india",
+    linkedin: "https://linkedin.com/company/inihon-india",
+    youtube: "https://youtube.com/inihon_india"
   },
   navigation: [
     { label: "Home", href: "/" },
@@ -30,9 +30,9 @@ export const instituteData: InstituteData = {
     { label: "Contact", href: "/#contact" }
   ],
   stats: [
-    { label: "Happy Students", value: "5000", suffix: "+" },
-    { label: "Expert Senseis", value: "50", suffix: "+" },
-    { label: "Years of Excellence", value: "15", suffix: "+" },
+    { label: "Happy Students", value: "2500", suffix: "+" },
+    { label: "Expert Senseis", value: "25", suffix: "+" },
+    { label: "Years of Excellence", value: "8", suffix: "+" },
     { label: "JLPT Success Rate", value: "98", suffix: "%" }
   ],
   courses: [
@@ -41,9 +41,19 @@ export const instituteData: InstituteData = {
       title: "Beginner Japanese (N5)",
       level: "Beginner",
       description: "Start your Japanese journey with the basics of Hiragana, Katakana, and essential Kanji.",
+      longDescription: "Our N5 course is meticulously designed for absolute beginners. We focus on building a rock-solid foundation in Hiragana and Katakana, followed by the first 100 essential Kanji characters. You will learn basic sentence patterns, daily greetings, and the ability to understand slow, clear Japanese in common life situations. This course is the essential first step for anyone aspiring to work or study in Japan.",
       duration: "3 Months",
-      price: "$299",
-      features: ["Hiragana & Katakana mastery", "100+ basic Kanji", "Everyday greetings", "Basic grammar"],
+      price: "₹14,999",
+      features: [
+        "Hiragana & Katakana mastery",
+        "100+ basic Kanji characters",
+        "Everyday greetings & introductions",
+        "Basic sentence structure & grammar",
+        "Listening practice with native audio",
+        "Cultural etiquette workshops",
+        "Weekly assessment & feedback",
+        "Mock JLPT N5 examination"
+      ],
       image: "https://images.unsplash.com/photo-1528164344705-47542687000d?q=80&w=800&auto=format&fit=crop",
       isPopular: false
     },
@@ -52,9 +62,19 @@ export const instituteData: InstituteData = {
       title: "Elementary Japanese (N4)",
       level: "Elementary",
       description: "Build on your foundation with more complex grammar and expanded vocabulary.",
+      longDescription: "The N4 level bridges the gap between basic survival Japanese and practical conversational ability. We dive deeper into verb conjugations, complex particles, and an additional 200 Kanji. By the end of this course, you will be able to read and understand passages on familiar daily topics and follow conversations in daily life if spoken slowly.",
       duration: "4 Months",
-      price: "$399",
-      features: ["300+ Kanji", "Conversational fluency", "Workplace basics", "Intermediate grammar"],
+      price: "₹18,999",
+      features: [
+        "300+ total Kanji mastery",
+        "Conversational fluency for daily life",
+        "Intermediate grammar & conjugations",
+        "Reading comprehension of short essays",
+        "Listening to daily life conversations",
+        "Interactive role-playing sessions",
+        "One-on-one speaking practice",
+        "Comprehensive N4 mock tests"
+      ],
       image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=800&auto=format&fit=crop",
       isPopular: true
     },
@@ -63,9 +83,19 @@ export const instituteData: InstituteData = {
       title: "Intermediate Japanese (N3)",
       level: "Intermediate",
       description: "Bridge the gap to advanced Japanese with deep dives into nuances and natural speech.",
+      longDescription: "N3 is where you start understanding 'real' Japanese used in newspapers and news broadcasts. This course focuses on natural expressions, nuanced grammar, and an extensive vocabulary. You will learn to summarize information, express opinions clearly, and understand slightly more complex social situations. This is a critical milestone for employment in Japanese companies.",
       duration: "5 Months",
-      price: "$499",
-      features: ["600+ Kanji", "Reading comprehension", "Listening mastery", "Natural expressions"],
+      price: "₹24,999",
+      features: [
+        "600+ Kanji & advanced vocabulary",
+        "Natural conversational expressions",
+        "Newspaper & article reading",
+        "Understanding abstract topics",
+        "Listening to natural-speed speech",
+        "Debate & presentation practice",
+        "Business culture introduction",
+        "Intensive N3 exam preparation"
+      ],
       image: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=800&auto=format&fit=crop",
       isPopular: false
     },
@@ -74,9 +104,19 @@ export const instituteData: InstituteData = {
       title: "Upper-Intermediate (N2)",
       level: "Advanced",
       description: "Achieve business-level proficiency and handle complex topics with ease.",
+      longDescription: "Our N2 course is designed for those aiming for professional career paths in Japan. It covers the grammar and vocabulary necessary for complex business environments and academic study. You will master over 1,000 Kanji and gain the ability to understand varied topics in depth, including reports, commentaries, and critiques. This certification is highly valued by employers worldwide.",
       duration: "6 Months",
-      price: "$599",
-      features: ["1000+ Kanji", "Business Japanese", "Advanced composition", "Academic reading"],
+      price: "₹29,999",
+      features: [
+        "1000+ Kanji mastery",
+        "Business Japanese & Keigo",
+        "Advanced composition & writing",
+        "Academic & technical reading",
+        "Professional listening skills",
+        "Cultural nuances in business",
+        "Interview techniques & prep",
+        "Rigorous N2 mock examinations"
+      ],
       image: "https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?q=80&w=800&auto=format&fit=crop",
       isPopular: false
     },
@@ -85,9 +125,19 @@ export const instituteData: InstituteData = {
       title: "Business Japanese Master",
       level: "Professional",
       description: "Specialized course for professionals looking to work in Japanese companies.",
+      longDescription: "Success in a Japanese workplace requires more than just language; it requires cultural intelligence. This course focuses on Keigo (honorifics), business etiquette, email protocol, and professional communication styles. Ideal for expatriates, business travelers, and those seeking to join multi-national corporations with Japanese ties.",
       duration: "3 Months",
-      price: "$450",
-      features: ["Keigo (Honorifics)", "Business etiquette", "Email writing", "Interview prep"],
+      price: "₹19,999",
+      features: [
+        "Mastering Keigo (Honorifics)",
+        "Business etiquette & manners",
+        "Professional email writing",
+        "Japanese resume (Rirekisho) prep",
+        "Meeting & negotiation skills",
+        "Cross-cultural communication",
+        "Presentation in Japanese",
+        "Real-world business case studies"
+      ],
       image: "https://images.unsplash.com/photo-1557425955-df376b5903c8?q=80&w=800&auto=format&fit=crop",
       isPopular: false
     },
@@ -96,9 +146,19 @@ export const instituteData: InstituteData = {
       title: "Conversational Fluency",
       level: "All Levels",
       description: "Focus purely on speaking and listening to gain confidence in real-life situations.",
+      longDescription: "Break the barrier of hesitation and start speaking with confidence. This immersive course prioritizes verbal communication over written exams. Guided by native instructors, you will practice real-life scenarios, learn modern slang and idioms, and improve your pronunciation and natural rhythm. Perfect for travelers or those who want to connect deeply with Japanese friends.",
       duration: "2 Months",
-      price: "$250",
-      features: ["Native instructors", "Role-playing", "Slang & idioms", "Real-world scenarios"],
+      price: "₹12,999",
+      features: [
+        "100% Native instructor sessions",
+        "Real-life role-playing scenarios",
+        "Modern slang & everyday idioms",
+        "Pronunciation & pitch correction",
+        "Listening to various dialects",
+        "Confidence building exercises",
+        "Small group interactive talks",
+        "Practical travel Japanese"
+      ],
       image: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=800&auto=format&fit=crop",
       isPopular: false
     }
@@ -114,11 +174,11 @@ export const instituteData: InstituteData = {
     },
     {
       id: "t2",
-      name: "Sarah Chen",
-      role: "Student",
-      content: "The cultural immersion activities make learning Japanese so much fun. It's not just about grammar; it's about the people.",
+      name: "Sneha Patel",
+      role: "IT Consultant",
+      content: "The best place in Ahmedabad to learn Japanese. The cultural immersion activities make learning so much fun.",
       rating: 5,
-      avatar: "https://i.pravatar.cc/150?u=sarah"
+      avatar: "https://i.pravatar.cc/150?u=sneha"
     },
     {
       id: "t3",
@@ -132,17 +192,17 @@ export const instituteData: InstituteData = {
       id: "t4",
       name: "Yuki Tanaka",
       role: "Expat",
-      content: "The best Japanese school in Tokyo! Their business course helped me land my dream job at a top Japanese firm.",
+      content: "Professional atmosphere and excellent curriculum. Their business course helped me land my dream job at a top Japanese firm.",
       rating: 5,
       avatar: "https://i.pravatar.cc/150?u=yuki"
     },
     {
       id: "t5",
-      name: "James Wilson",
-      role: "English Teacher (ALT)",
-      content: "iNihon's N3 course gave me the confidence to interact with my colleagues and neighbors more naturally.",
+      name: "Rajesh Kumar",
+      role: "Student",
+      content: "iNihon's N3 course gave me the confidence to interact with my Japanese colleagues more naturally. Highly recommended!",
       rating: 5,
-      avatar: "https://i.pravatar.cc/150?u=james"
+      avatar: "https://i.pravatar.cc/150?u=rajesh"
     },
     {
       id: "t6",
@@ -280,7 +340,7 @@ export const instituteData: InstituteData = {
   blogPosts: Array.from({ length: 20 }).map((_, i) => ({
     id: `blog-${i + 1}`,
     title: `Mastering Japanese: Part ${i + 1} - ${["Kanji Tips", "Travel Guide", "Grammar Hacks", "Cultural Nuances"][i % 4]}`,
-    excerpt: `Discover the best ways to improve your Japanese skills with our latest guide on ${["effective memorization", "navigating Tokyo", "understanding particles", "etiquette"][i % 4]}.`,
+    excerpt: `Discover the best ways to improve your Japanese skills with our latest guide on ${["effective memorization", "navigating Ahmedabad", "understanding particles", "etiquette"][i % 4]}.`,
     content: `<p>Learning Japanese is a journey that requires patience and the right strategy. In this article, we delve deep into the intricacies of ${["Kanji", "cultural immersion", "advanced grammar", "daily conversation"][i % 4]}.</p><p>Many students struggle with ${["the sheer number of characters", "listening speed", "keigo usage", "reading comprehension"][i % 4]}, but with the right approach, it becomes much easier.</p><p>Stay tuned for more tips and tricks from iNihon Senseis!</p>`,
     date: `2026-05-${(i % 28) + 1}`,
     author: ["Akiko Sato", "Kenji Nakamura", "Yumi Ishikawa"][i % 3],
@@ -291,14 +351,14 @@ export const instituteData: InstituteData = {
       "1542051841857-5f90071e7989",
       "1526481280693-3bfa7568e0f3"
     ][i % 4]}?q=80&w=800&auto=format&fit=crop`,
-    tags: ["Learning", "Japan", "Tips"]
+    tags: ["Learning", "India", "Tips"]
   })),
   gallery: [
     { id: "g1", title: "Calligraphy Workshop", image: "https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?q=80&w=800&auto=format&fit=crop", category: "Events" },
     { id: "g2", title: "Tea Ceremony", image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=800&auto=format&fit=crop", category: "Culture" },
-    { id: "g3", title: "Graduation 2025", image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=800&auto=format&fit=crop", category: "School" },
+    { id: "g3", title: "Graduation 2025", image: "https://plus.unsplash.com/premium_photo-1663047243353-06634789808d?q=80&w=800&auto=format&fit=crop", category: "School" },
     { id: "g4", title: "Study Group", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop", category: "Students" },
-    { id: "g5", title: "Tokyo Field Trip", image: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?q=80&w=800&auto=format&fit=crop", category: "Travel" },
+    { id: "g5", title: "Cultural Field Trip", image: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?q=80&w=800&auto=format&fit=crop", category: "Travel" },
     { id: "g6", title: "Language Exchange", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=800&auto=format&fit=crop", category: "Events" }
   ],
   reviews: [
