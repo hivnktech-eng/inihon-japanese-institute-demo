@@ -1,0 +1,328 @@
+Create a complete frontend-only educational institute website using React + Next.js (App Router preferred) for the business:
+
+Business Name: iNihon Japanese Language Institute
+Industry: Education / Japanese Language Institute
+Core Requirements
+Tech Stack
+Next.js (latest stable version)
+React
+TypeScript preferred
+Tailwind CSS for styling
+Framer Motion for animations
+Fully component-based architecture
+Clean scalable folder structure
+Data Architecture (VERY IMPORTANT)
+
+Create a centralized frontend-only mock database system.
+
+All website content/data must come from:
+
+/data/data.ts or /data/data.js
+
+This single file should contain:
+
+institute information
+courses/services
+testimonials
+FAQs
+blog posts
+gallery images
+team members
+contact details
+reviews
+social links
+map coordinates
+chat messages
+sample users
+notifications
+navigation items
+process/how-it-works steps
+CTA content
+footer links
+
+NO hardcoded content inside components.
+
+All components/pages must dynamically consume data from the centralized data file.
+
+Also create realistic sample mock data for everything.
+
+Design Requirements
+Branding
+Primary Color Scheme: Navy Blue
+Secondary colors should complement navy blue
+Modern clean educational aesthetic
+Typography
+Use a modern sans-serif font pairing
+Professional and premium look
+UI Style
+Modern
+Minimal but visually rich
+Rounded buttons
+Soft shadows
+Glassmorphism/light gradients where suitable
+Consistent spacing system
+Animations
+
+Moderate animation level:
+
+smooth hover effects
+fade-ins
+slide-up transitions
+animated counters if suitable
+subtle scroll animations
+animated mobile menu
+
+Use Framer Motion responsibly.
+
+Navigation Requirements
+
+Create:
+
+Sticky Navbar
+Solid background navigation
+Mobile responsive hamburger menu
+Active section highlighting
+Smooth scrolling
+
+Navbar should include:
+
+Home
+About
+Courses
+Testimonials
+Blog
+Gallery
+FAQ
+Contact
+Pages & Sections
+1. Hero Banner
+
+Include:
+
+strong headline
+Japanese learning themed visuals
+CTA buttons
+animated entrance effects
+2. About Section
+
+Include:
+
+institute introduction
+mission
+vision
+stats/counters
+3. Services / Courses Section
+
+Display:
+
+Japanese language levels
+certifications
+online/offline classes
+pricing cards
+course duration
+feature comparison
+4. Process / How It Works
+
+Step-by-step enrollment process.
+
+5. Testimonials
+carousel/grid layout
+ratings
+student reviews
+6. Team Members
+
+Include:
+
+photos
+designation
+expertise
+social links
+7. Photo Gallery
+
+Responsive masonry/grid gallery with modal preview.
+
+8. Blog / News Section
+
+Create:
+
+blog listing page
+blog detail page
+categories
+tags
+related posts
+
+Use mock articles from centralized data.
+
+9. FAQ Section
+
+Accordion style FAQs.
+
+10. Contact Section
+
+Working frontend contact form with:
+
+validation
+success state
+error handling
+mock submission logic
+
+Fields:
+
+name
+email
+phone
+message
+course interest
+11. Footer
+
+Include:
+
+quick links
+social links
+newsletter subscription
+contact details
+copyright
+Selected Features (ALL MUST WORK)
+Contact Form
+
+Frontend functional form with validation and mock submission.
+
+Testimonials
+
+Dynamic testimonials from data file.
+
+Photo Gallery
+
+Interactive responsive gallery.
+
+Blog System
+
+Dynamic frontend-only blog rendering.
+
+Team Members
+
+Dynamic cards from data.
+
+FAQ Section
+
+Interactive accordion.
+
+Services List
+
+Dynamic service/course cards.
+
+Social Links
+
+Clickable social icons.
+
+Location Map
+
+Embed map using iframe or frontend solution.
+
+Live Chat Support
+
+Create a frontend-only mock live chat widget:
+
+floating chat button
+sample automated responses
+local state chat system
+Customer Reviews
+
+Separate reviews section with ratings.
+
+Email Notification
+
+Frontend newsletter/email subscription UI with mock success flow.
+
+Advanced Features
+SEO Optimization
+
+Implement:
+
+metadata
+OpenGraph tags
+proper semantic HTML
+structured page titles
+descriptions
+Mobile Responsive
+
+Fully responsive across:
+
+mobile
+tablet
+desktop
+Sticky Navigation
+
+Navbar remains fixed on scroll.
+
+Social Sharing
+
+Add frontend social share buttons for blog posts.
+
+Additional Requirements
+Architecture
+
+Use:
+
+reusable components
+custom hooks where appropriate
+utility helpers
+clean separation of concerns
+Suggested Folder Structure
+
+/src
+/components
+/sections
+/pages or /app
+/data
+/hooks
+/utils
+/types
+/styles
+
+Performance
+optimized images
+lazy loading where suitable
+clean responsive layouts
+Accessibility
+proper aria labels
+keyboard accessibility
+semantic HTML
+Important Functional Requirement
+
+Even though this is frontend-only:
+
+ALL features must appear fully functional
+simulate backend behavior using frontend state/local storage/mock APIs
+forms should behave realistically
+live chat should simulate responses
+newsletter subscription should simulate success
+blog pages should dynamically render
+Sample Mock Data To Include
+
+Create realistic dummy data for:
+
+20+ blog posts
+10+ testimonials
+8+ FAQs
+6+ courses
+6+ team members
+gallery items
+social media accounts
+users/students
+chat conversations
+reviews
+enrollment statistics
+Deliverables
+
+Generate:
+
+complete Next.js project code
+all components
+centralized mock database file
+responsive layouts
+animations
+reusable UI system
+clean comments/documentation
+
+The final output should feel like a modern premium Japanese language institute website ready for production UI-wise, while remaining frontend-only internally.
