@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,6 +5,7 @@ import { Clock, BookOpen, ChevronRight, CheckCircle2 } from "lucide-react";
 import Container from "../components/ui/Container";
 import SectionHeading from "../components/ui/SectionHeading";
 import Button from "../components/ui/Button";
+import { cn } from "../utils/cn";
 import { instituteData } from "../data/data";
 
 const Courses = () => {
@@ -103,12 +102,19 @@ const Courses = () => {
                   </div>
                 </div>
 
-                <div className="pt-8 border-t border-neutral-50 flex flex-col sm:flex-row items-center gap-4">
-                  <Button variant="primary" size="lg" className="w-full sm:w-auto group/btn gap-2 shadow-primary-900/20" onClick={() => window.location.href = "#contact"}>
-                    Enroll Now <ChevronRight size={18} className="group-hover/btn:translate-x-1 transition-transform" />
-                  </Button>
-                  <Link href={`/courses/${course.id}`} className="w-full sm:w-auto">
-                    <Button variant="outline" size="lg" className="w-full group/details border-neutral-200 hover:border-primary-900 hover:text-primary-900 transition-all duration-300">
+                <div className={cn(
+                  "pt-8 border-t border-neutral-50 grid gap-4",
+                  i === 0 
+                    ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-2" 
+                    : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
+                )}>
+                  <Link href="#contact" className="w-full">
+                    <Button variant="primary" size="lg" className="w-full whitespace-nowrap group/btn gap-2 shadow-primary-900/20">
+                      Enroll Now <ChevronRight size={18} className="group-hover/btn:translate-x-1 transition-transform" />
+                    </Button>
+                  </Link>
+                  <Link href={`/courses/${course.id}`} className="w-full">
+                    <Button variant="outline" size="lg" className="w-full whitespace-nowrap group/details border-neutral-200 hover:border-primary-900 hover:text-primary-900 transition-all duration-300">
                       View Syllabus
                     </Button>
                   </Link>

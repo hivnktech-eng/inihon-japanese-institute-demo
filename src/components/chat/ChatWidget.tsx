@@ -80,14 +80,14 @@ const ChatWidget = () => {
   };
 
   return (
-    <div className="fixed bottom-8 right-8 z-[60]">
+    <div className="fixed bottom-6 left-4 right-4 md:left-auto md:right-8 md:bottom-8 z-[60] flex flex-col items-center md:items-end">
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="bg-white rounded-[2rem] shadow-2xl border border-gray-100 w-80 md:w-96 overflow-hidden flex flex-col mb-4 h-[500px]"
+            className="bg-white rounded-[2rem] shadow-2xl border border-gray-100 w-full max-w-[400px] md:w-96 overflow-hidden flex flex-col mb-4 h-[500px]"
           >
             {/* Header */}
             <div className="bg-primary p-6 text-white flex items-center justify-between">

@@ -1,6 +1,5 @@
-"use client";
-
 import React from "react";
+import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import Container from "../components/ui/Container";
 import Button from "../components/ui/Button";
@@ -39,22 +38,24 @@ const CTA = () => {
             </p>
 
             <div className="flex flex-wrap gap-6">
-              <Button 
-                variant="accent" 
-                size="lg" 
-                className="px-10"
-                onClick={() => window.location.href = "#contact"}
-              >
-                {ctaContent.buttonText}
-              </Button>
-              <Button 
-                variant="ghost" 
-                size="lg" 
-                className="text-white hover:bg-white/10 px-10 border border-white/20"
-                onClick={() => window.location.href = "#courses"}
-              >
-                View Curricula
-              </Button>
+              <Link href="#contact">
+                <Button 
+                  variant="accent" 
+                  size="lg" 
+                  className="px-10"
+                >
+                  {ctaContent.buttonText}
+                </Button>
+              </Link>
+              <Link href="#courses">
+                <Button 
+                  variant="ghost" 
+                  size="lg" 
+                  className="text-white hover:bg-white/10 px-10 border border-white/20"
+                >
+                  View Curricula
+                </Button>
+              </Link>
             </div>
           </div>
 
@@ -89,3 +90,4 @@ const CTA = () => {
 };
 
 export default CTA;
+
