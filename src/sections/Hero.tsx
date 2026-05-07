@@ -3,113 +3,91 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { ChevronRight, Play, Globe } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Container from "../components/ui/Container";
 import Button from "../components/ui/Button";
 import { instituteData } from "../data/data";
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-gradient-to-br from-gray-50 to-white">
-      {/* Background Decorative Elements */}
-      <div className="absolute top-20 right-[-10%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl -z-10" />
-      <div className="absolute bottom-10 left-[-5%] w-[300px] h-[300px] bg-secondary/10 rounded-full blur-3xl -z-10" />
+    <section className="relative min-h-screen flex items-center pt-24 lg:pt-32 overflow-hidden bg-white">
+      {/* Background Texture */}
+      <div className="absolute inset-0 bg-grid-subtle opacity-40 -z-10" />
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary-50/50 to-transparent -z-10" />
 
-      <Container className="grid lg:grid-cols-2 gap-12 items-center">
+      <Container className="grid lg:grid-cols-12 gap-16 items-center">
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
+          initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-7"
         >
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/10 text-secondary text-sm font-semibold mb-6"
+            className="inline-block text-[11px] font-bold uppercase tracking-[0.15em] text-neutral-500 mb-6"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
-            </span>
-            Enrollment Open for Summer 2026
+            Japanese Language Institute · Founded 2011
           </motion.div>
           
-          <h1 className="text-5xl md:text-7xl font-bold text-primary leading-[1.1] mb-6 font-outfit">
-            Master Japanese <br />
-            <span className="text-secondary">With Confidence</span>
+          <h1 className="text-[clamp(2.5rem,8vw,5.5rem)] font-black text-primary-900 leading-[1] mb-8 font-display tracking-tight">
+            Fluency <br />
+            begins with <br />
+            one word.
           </h1>
           
-          <p className="text-lg text-gray-600 mb-8 max-w-lg leading-relaxed">
-            {instituteData.description} Experience immersive learning with native senseis and achieve JLPT success faster.
+          <p className="text-lg md:text-xl text-neutral-600 mb-10 max-w-xl leading-relaxed">
+            Master the Japanese language with expert guidance. Experience immersive learning with native senseis and achieve JLPT success faster.
           </p>
 
-          <div className="flex flex-wrap gap-4">
-            <Button size="lg" className="gap-2">
-              Explore Courses <ChevronRight size={20} />
+          <div className="flex flex-wrap gap-4 mb-16">
+            <Button size="lg" className="px-10" onClick={() => window.location.href = "#courses"}>
+              Explore Courses
             </Button>
-            <Button variant="outline" size="lg" className="gap-2">
-              <Play size={20} className="fill-current" /> Free Demo
+            <Button variant="outline" size="lg" className="px-10" onClick={() => window.location.href = "#contact"}>
+              Free Trial Class
             </Button>
           </div>
 
-          <div className="mt-12 flex items-center gap-6">
-            <div className="flex -space-x-4">
-              {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="relative w-12 h-12 rounded-full border-4 border-white overflow-hidden bg-gray-200">
-                  <Image src={`https://i.pravatar.cc/100?u=${i}`} alt="Student" fill className="object-cover" />
-                </div>
-              ))}
-            </div>
-            <div>
-              <p className="font-bold text-primary">5,000+ Students</p>
-              <p className="text-sm text-gray-500">Trusted by learners worldwide</p>
-            </div>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+             <div className="flex items-center gap-2 px-4 py-2 bg-primary-50 rounded-full border border-primary-100">
+                <span className="text-primary-900 font-bold text-sm">5,000+ Students</span>
+             </div>
+             <div className="flex items-center gap-2 px-4 py-2 bg-primary-50 rounded-full border border-primary-100">
+                <span className="text-primary-900 font-bold text-sm">98% JLPT Success</span>
+             </div>
+             <div className="flex items-center gap-2 px-4 py-2 bg-primary-50 rounded-full border border-primary-100">
+                <span className="text-primary-900 font-bold text-sm">50+ Native Senseis</span>
+             </div>
           </div>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative"
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5 relative"
         >
-          <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl aspect-[4/3]">
+          <div className="relative z-10 rounded-[2.5rem] overflow-hidden shadow-2xl aspect-[4/5] border-8 border-white">
             <Image
               src="https://images.unsplash.com/photo-1528164344705-47542687000d?q=80&w=1200&auto=format&fit=crop"
-              alt="Japanese Culture"
+              alt="iNihon Classroom Experience"
               fill
               className="object-cover"
               priority
             />
+            <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/60 to-transparent">
+               <div className="flex items-center gap-3">
+                  <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse"></div>
+                  <span className="text-white font-bold text-sm uppercase tracking-widest">Enrollment Open — Summer 2026</span>
+               </div>
+            </div>
           </div>
           
-          {/* Floating Cards */}
-          <motion.div
-            animate={{ y: [0, -15, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -top-10 -right-10 glass p-6 rounded-2xl shadow-xl z-20 hidden md:block"
-          >
-            <div className="text-center">
-              <p className="text-3xl font-bold text-primary">98%</p>
-              <p className="text-sm font-medium text-gray-600">JLPT Success</p>
-            </div>
-          </motion.div>
-
-          <motion.div
-            animate={{ y: [0, 15, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-            className="absolute -bottom-10 -left-10 glass p-6 rounded-2xl shadow-xl z-20 hidden md:block"
-          >
-            <div className="flex items-center gap-4">
-              <div className="bg-secondary p-3 rounded-xl text-white">
-                <Globe size={24} />
-              </div>
-              <div>
-                <p className="font-bold text-primary">Native Senseis</p>
-                <p className="text-sm text-gray-600">Expert Guidance</p>
-              </div>
-            </div>
-          </motion.div>
+          {/* Subtle decoration */}
+          <div className="absolute -top-12 -right-12 w-64 h-64 bg-primary-600/5 rounded-full blur-3xl -z-10" />
+          <div className="absolute -bottom-12 -left-12 w-48 h-48 bg-accent/5 rounded-full blur-2xl -z-10" />
         </motion.div>
       </Container>
     </section>

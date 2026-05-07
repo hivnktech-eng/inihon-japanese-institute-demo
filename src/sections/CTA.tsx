@@ -1,8 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import Container from "../components/ui/Container";
 import Button from "../components/ui/Button";
 import { instituteData } from "../data/data";
@@ -10,43 +9,79 @@ import { instituteData } from "../data/data";
 const CTA = () => {
   const { ctaContent } = instituteData;
 
+  const benefits = [
+    "Native Japanese Instructors",
+    "Small Class Sizes (Max 8)",
+    "JLPT-Focused Curriculum",
+    "Cultural Immersion Events",
+    "Job Placement Assistance",
+  ];
+
   return (
-    <section className="py-24 relative overflow-hidden">
-      <div className="absolute inset-0 bg-secondary -z-20" />
-      
-      {/* Decorative patterns */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl -z-10" />
-      <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/20 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl -z-10" />
+    <section className="py-20 lg:py-28 bg-primary-900 relative overflow-hidden">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 bg-grid-subtle opacity-10 -z-10" />
+      <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-white/5 to-transparent -z-10" />
 
       <Container>
-        <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white text-secondary rounded-full font-bold text-sm mb-8 shadow-lg">
-              <Sparkles size={16} /> Limited Time Offer
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <div className="inline-block px-4 py-1.5 bg-white/10 text-white rounded-lg text-[11px] font-bold uppercase tracking-[0.2em] mb-8">
+              Summer 2026 Enrollment Window
             </div>
             
-            <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 font-outfit">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8 font-display leading-[1.1]">
               {ctaContent.title}
             </h2>
             
-            <p className="text-xl text-white/80 mb-12 max-w-2xl mx-auto leading-relaxed">
-              {ctaContent.description} Start with a free trial and see why iNihon is the top choice for Japanese learners.
+            <p className="text-xl text-white/70 mb-12 max-w-xl leading-relaxed">
+              Join thousands of successful students and master Japanese with iNihon. Our Summer 2026 cohort is now accepting applications.
             </p>
 
-            <div className="flex flex-wrap justify-center gap-6">
-              <Button size="lg" className="bg-white text-secondary hover:bg-gray-100 px-12 text-xl font-bold">
+            <div className="flex flex-wrap gap-6">
+              <Button 
+                variant="accent" 
+                size="lg" 
+                className="px-10"
+                onClick={() => window.location.href = "#contact"}
+              >
                 {ctaContent.buttonText}
               </Button>
-              <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-secondary px-12 text-xl font-bold">
-                Contact Sales
+              <Button 
+                variant="ghost" 
+                size="lg" 
+                className="text-white hover:bg-white/10 px-10 border border-white/20"
+                onClick={() => window.location.href = "#courses"}
+              >
+                View Curricula
               </Button>
             </div>
-          </motion.div>
+          </div>
+
+          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-10 lg:p-12">
+             <h4 className="text-xl font-bold text-white mb-8 font-display">What your enrollment includes:</h4>
+             <ul className="space-y-6">
+                {benefits.map((benefit) => (
+                  <li key={benefit} className="flex items-center gap-4 text-white/80">
+                    <div className="w-6 h-6 rounded-full bg-primary-600 flex items-center justify-center shrink-0">
+                      <CheckCircle2 size={16} className="text-white" />
+                    </div>
+                    <span className="font-medium">{benefit}</span>
+                  </li>
+                ))}
+             </ul>
+             
+             <div className="mt-12 pt-8 border-t border-white/10 flex items-center justify-between">
+                <div>
+                   <p className="text-2xl font-black text-white">40</p>
+                   <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest">Spots Remaining</p>
+                </div>
+                <div className="text-right">
+                   <p className="text-2xl font-black text-accent">10% OFF</p>
+                   <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest">Early Bird Discount</p>
+                </div>
+             </div>
+          </div>
         </div>
       </Container>
     </section>

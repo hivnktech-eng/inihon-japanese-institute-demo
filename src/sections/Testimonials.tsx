@@ -1,111 +1,71 @@
-"use client";
-
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React from "react";
 import Image from "next/image";
-import { Quote, Star, ChevronLeft, ChevronRight } from "lucide-react";
+import { Star } from "lucide-react";
 import Container from "../components/ui/Container";
 import SectionHeading from "../components/ui/SectionHeading";
-import { cn } from "../utils/cn";
 import { instituteData } from "../data/data";
 
 const Testimonials = () => {
   const { testimonials } = instituteData;
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const next = () => setActiveIndex((prev) => (prev + 1) % testimonials.length);
-  const prev = () =>
-    setActiveIndex(
-      (prev) => (prev - 1 + testimonials.length) % testimonials.length,
-    );
 
   return (
-    <section id="testimonials" className="py-24 bg-white overflow-hidden">
+    <section id="testimonials" className="py-20 lg:py-28 bg-white overflow-hidden">
       <Container>
         <SectionHeading
-          title="What Our Students Say"
-          subtitle="Real stories from learners who achieved their Japanese language goals with iNihon."
+          title="Voice of our Global Community"
+          subtitle="Real outcomes from students who transformed their personal and professional lives through language mastery at iNihon."
         />
 
-        <div className="relative max-w-4xl mx-auto">
-          <div className="absolute top-0 left-0 -translate-x-12 -translate-y-12 text-secondary/10 hidden md:block">
-            <Quote size={120} />
-          </div>
+        <div className="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
+          {testimonials.map((testimonial) => (
+            <div
+              key={testimonial.id}
+              className="break-inside-avoid bg-neutral-50 rounded-2xl p-8 border border-neutral-200 shadow-sm hover:shadow-md transition-all duration-300 group"
+            >
+              <div className="flex gap-1 mb-6">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star
+                    key={i}
+                    size={14}
+                    className={i < testimonial.rating ? "text-accent fill-accent" : "text-neutral-200 fill-neutral-200"}
+                  />
+                ))}
+              </div>
 
-          <div className="relative z-10 bg-gray-50 rounded-[3rem] p-8 md:p-16 shadow-xl">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeIndex}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.5 }}
-                className="text-center"
-              >
-                <div className="flex justify-center gap-1 mb-6">
-                  {Array.from({ length: testimonials[activeIndex].rating }).map(
-                    (_, i) => (
-                      <Star
-                        key={i}
-                        className="text-yellow-400 fill-yellow-400"
-                        size={20}
-                      />
-                    ),
-                  )}
+              <blockquote className="text-neutral-700 text-base italic leading-relaxed mb-8 relative">
+                <span className="text-4xl text-primary-200 absolute -top-4 -left-2 opacity-50 font-serif leading-none">“</span>
+                {testimonial.content}
+              </blockquote>
+
+              <div className="flex items-center gap-4 pt-6 border-t border-neutral-200/60">
+                <div className="relative w-10 h-10 rounded-full overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+                  <Image
+                    src={testimonial.avatar}
+                    alt={testimonial.name}
+                    fill
+                    className="object-cover"
+                  />
                 </div>
-
-                <p className="text-xl md:text-2xl text-primary font-medium italic mb-10 leading-relaxed">
-                  &ldquo;{testimonials[activeIndex].content}&rdquo;
-                </p>
-
-                <div className="flex flex-col items-center">
-                  <div className="relative w-20 h-20 rounded-full border-4 border-white shadow-lg mb-4 overflow-hidden">
-                    <Image
-                      src={testimonials[activeIndex].avatar}
-                      alt={testimonials[activeIndex].name}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <h4 className="font-bold text-lg text-primary">
-                    {testimonials[activeIndex].name}
-                  </h4>
-                  <p className="text-secondary font-medium text-sm">
-                    {testimonials[activeIndex].role}
-                  </p>
+                <div className="flex flex-col">
+                  <cite className="not-italic font-bold text-primary-900 text-sm">{testimonial.name}</cite>
+                  <span className="text-neutral-400 text-[10px] font-bold uppercase tracking-widest">{testimonial.role}</span>
                 </div>
-              </motion.div>
-            </AnimatePresence>
-
-            <div className="flex justify-center gap-4 mt-12">
-              <button
-                onClick={prev}
-                className="p-3 rounded-full bg-white border border-gray-100 text-primary hover:bg-primary hover:text-white transition-all shadow-md"
-              >
-                <ChevronLeft size={24} />
-              </button>
-              <button
-                onClick={next}
-                className="p-3 rounded-full bg-white border border-gray-100 text-primary hover:bg-primary hover:text-white transition-all shadow-md"
-              >
-                <ChevronRight size={24} />
-              </button>
+              </div>
             </div>
-          </div>
+          ))}
+        </div>
 
-          {/* Indicators */}
-          <div className="flex justify-center gap-2 mt-8">
-            {testimonials.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setActiveIndex(i)}
-                className={cn(
-                  "h-2 rounded-full transition-all duration-300",
-                  activeIndex === i ? "w-8 bg-secondary" : "w-2 bg-gray-200",
-                )}
-              />
-            ))}
-          </div>
+        <div className="mt-20 text-center">
+           <div className="inline-flex items-center gap-4 px-6 py-3 bg-primary-50 rounded-full border border-primary-100">
+              <span className="text-primary-900 font-bold text-sm">Join 5,000+ satisfied graduates</span>
+              <div className="flex -space-x-2">
+                 {[1,2,3].map(i => (
+                    <div key={i} className="w-6 h-6 rounded-full border-2 border-white bg-neutral-200 overflow-hidden">
+                       <Image src={`https://i.pravatar.cc/50?u=${i}`} alt="Student" width={24} height={24} />
+                    </div>
+                 ))}
+              </div>
+           </div>
         </div>
       </Container>
     </section>

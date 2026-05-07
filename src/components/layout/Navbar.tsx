@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Globe } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "../../utils/cn";
 import { instituteData } from "../../data/data";
@@ -25,7 +25,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 10);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -36,21 +36,18 @@ const Navbar = () => {
   return (
     <nav
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
         isScrolled
-          ? "bg-white/80 backdrop-blur-md shadow-md py-3"
-          : "bg-transparent py-5"
+          ? "bg-white/95 backdrop-blur-md shadow-sm py-3 border-neutral-200"
+          : "bg-white py-5 border-transparent"
       )}
     >
       <Container className="flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="bg-primary p-2 rounded-lg group-hover:rotate-12 transition-transform">
-            <Globe className="text-white w-6 h-6" />
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="bg-primary-900 w-10 h-10 flex items-center justify-center rounded-lg transition-transform group-hover:rotate-6">
+            <span className="font-display font-black text-white text-xl">日</span>
           </div>
-          <span className={cn(
-            "font-bold text-xl tracking-tight transition-colors",
-            isScrolled || pathname !== "/" ? "text-primary" : "text-primary" 
-          )}>
+          <span className="font-display font-bold text-2xl tracking-tight text-primary-900">
             iNihon
           </span>
         </Link>
@@ -69,21 +66,33 @@ const Navbar = () => {
                 key={item.label}
                 href={item.href}
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-secondary",
-                  isActive ? "text-secondary" : "text-primary"
+                  "text-sm font-medium transition-all relative py-1",
+                  isActive 
+                    ? "text-primary-900 font-semibold" 
+                    : "text-neutral-600 hover:text-primary-900"
                 )}
               >
                 {item.label}
+                {isActive && (
+                  <motion.div
+                    layoutId="nav-active"
+                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-600 rounded-full"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
               </Link>
             );
           })}
-          <Button size="sm">Enroll Now</Button>
+          <Button size="sm" onClick={() => window.location.href = "#contact"}>
+            Enroll Now
+          </Button>
         </div>
 
         {/* Mobile Toggle */}
         <button
-          className="lg:hidden text-primary p-2"
+          className="lg:hidden text-primary-900 p-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
           onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
         >
           {isOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
@@ -93,28 +102,51 @@ const Navbar = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-white border-t border-gray-100 overflow-hidden"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="lg:hidden absolute top-full left-0 right-0 bg-white border-b border-neutral-200 shadow-xl overflow-hidden"
           >
-            <Container className="py-6 flex flex-col gap-4">
-              {navItems.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className={cn(
-                    "text-lg font-medium py-2",
-                    pathname === item.href ? "text-secondary" : "text-primary"
-                  )}
-                  onClick={() => setIsOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              ))}
-              <Button className="mt-4" onClick={() => setIsOpen(false)}>
-                Enroll Now
-              </Button>
+            <Container className="py-8 flex flex-col gap-2">
+              {navItems.map((item, i) => {
+                const isSection = item.href.startsWith("/#");
+                const sectionId = item.href.replace("/#", "");
+                const isActive = isSection 
+                  ? activeSection === sectionId 
+                  : pathname === item.href;
+
+                return (
+                  <motion.div
+                    key={item.label}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.05 }}
+                  >
+                    <Link
+                      href={item.href}
+                      className={cn(
+                        "text-lg font-semibold py-3 flex items-center transition-colors",
+                        isActive 
+                          ? "text-primary-900 border-l-4 border-primary-600 pl-4" 
+                          : "text-neutral-600 pl-4"
+                      )}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.div>
+                );
+              })}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: navItems.length * 0.05 }}
+                className="mt-6 px-4"
+              >
+                <Button className="w-full py-4" onClick={() => { setIsOpen(false); window.location.href = "#contact"; }}>
+                  Enroll Now
+                </Button>
+              </motion.div>
             </Container>
           </motion.div>
         )}

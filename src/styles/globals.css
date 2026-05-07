@@ -1,30 +1,107 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #1a365d; /* Navy Blue */
+  /* ── Primary Palette (Navy Blue) ── */
+  --color-primary-950: #0d1b2e;
+  --color-primary-900: #1a365d;
+  --color-primary-800: #1e4172;
+  --color-primary-700: #234e87;
+  --color-primary-600: #2b6cb0;
+  --color-primary-500: #3b82c4;
+  --color-primary-400: #60a5e0;
+  --color-primary-300: #93c5f5;
+  --color-primary-200: #bfddfb;
+  --color-primary-100: #deeefb;
+  --color-primary-50: #f0f7fe;
+
+  /* ── Accent (Warm Orange) ── */
+  --color-accent: #ed8936;
+
+  /* ── Neutral Grays (Warm-tinted) ── */
+  --color-neutral-900: #111318;
+  --color-neutral-800: #1e2128;
+  --color-neutral-700: #3a3f4b;
+  --color-neutral-600: #5a606f;
+  --color-neutral-500: #7a8190;
+  --color-neutral-400: #9ba2af;
+  --color-neutral-300: #c5cad4;
+  --color-neutral-200: #e2e5eb;
+  --color-neutral-100: #f1f3f7;
+  --color-neutral-50: #f8f9fb;
+
+  /* ── Surface colors ── */
+  --color-surface: #ffffff;
+  --color-surface-raised: #f8f9fb;
+  --color-surface-overlay: rgba(17, 19, 24, 0.6);
+
+  /* ── Shadow System ── */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.09), 0 4px 8px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.06);
+  --shadow-focus: 0 0 0 3px rgba(43, 108, 176, 0.3);
+
+  /* ── Font Families ── */
+  --font-display: var(--font-outfit), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
+  /* ── Spacing (4px base) ── */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+  --spacing-24: 6rem;
+  --spacing-28: 7rem;
+  --spacing-32: 8rem;
+
+  /* Legacy aliases for backward compatibility */
+  --color-primary: #1a365d;
   --color-primary-foreground: #ffffff;
   --color-secondary: #2b6cb0;
-  --color-accent: #ed8936;
 }
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --foreground-rgb: 17, 19, 24;
 }
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: white;
+  background: var(--color-surface);
   overflow-x: hidden;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
   }
+
+  /* ── Global focus-visible ring ── */
+  *:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+    border-radius: inherit;
+  }
 }
 
+/* ── Subtle grid background for hero ── */
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(rgba(26, 54, 93, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 54, 93, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── Glass (kept for ChatWidget) ── */
 .glass {
   background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(10px);

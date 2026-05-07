@@ -1,9 +1,5 @@
-"use client";
-
 import React from "react";
-import { motion } from "framer-motion";
 import Image from "next/image";
-import { CheckCircle2 } from "lucide-react";
 import Container from "../components/ui/Container";
 import SectionHeading from "../components/ui/SectionHeading";
 import { instituteData } from "../data/data";
@@ -12,76 +8,87 @@ const About = () => {
   const { mission, vision, stats } = instituteData;
 
   return (
-    <section id="about" className="py-24 bg-white">
+    <section id="about" className="py-20 lg:py-28 bg-white overflow-hidden">
       <Container>
-        <div className="grid lg:grid-cols-2 gap-16 items-center mb-24">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
+        <div className="grid lg:grid-cols-12 gap-16 lg:gap-24 items-start">
+          <div className="lg:col-span-7">
             <SectionHeading
-              title="About iNihon Institute"
-              subtitle="We are more than just a language school. We are your partner in discovering Japan."
+              title="Editorial Excellence in Language Education"
+              subtitle="iNihon is more than a school. We are a cultural bridge designed to empower the next generation of global citizens with precision and purpose."
               align="left"
-              className="mb-8"
+              className="mb-12"
             />
-            <p className="text-gray-600 mb-6 leading-relaxed">
-              Founded in 2011, iNihon has grown from a small local classroom to a world-renowned Japanese language institute. Our methodology combines rigorous academic standards with practical, real-world application.
-            </p>
             
-            <div className="space-y-4 mb-10">
-              <div className="flex gap-4">
-                <div className="shrink-0 w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary">
-                  <CheckCircle2 size={24} />
-                </div>
-                <div>
-                  <h4 className="font-bold text-primary mb-1">Our Mission</h4>
-                  <p className="text-sm text-gray-600">{mission}</p>
-                </div>
+            <div className="space-y-12 mb-16">
+              <div className="relative pl-8 border-l-4 border-primary-600">
+                <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-400 block mb-2">Our Mission</span>
+                <p className="text-xl text-primary-900 font-medium leading-relaxed">
+                  {mission}
+                </p>
               </div>
-              <div className="flex gap-4">
-                <div className="shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-                  <CheckCircle2 size={24} />
+              
+              <div className="relative pl-8 border-l-4 border-primary-200">
+                <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-400 block mb-2">Our Vision</span>
+                <p className="text-xl text-neutral-700 leading-relaxed">
+                  {vision}
+                </p>
+              </div>
+
+              <div className="pt-8 border-t border-neutral-100 flex flex-wrap gap-x-12 gap-y-6">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-400 block mb-1">Established</span>
+                  <span className="text-lg font-bold text-primary-900">Tokyo, 2011</span>
                 </div>
                 <div>
-                  <h4 className="font-bold text-primary mb-1">Our Vision</h4>
-                  <p className="text-sm text-gray-600">{vision}</p>
+                  <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-400 block mb-1">Representing</span>
+                  <span className="text-lg font-bold text-primary-900">15+ Countries</span>
+                </div>
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-400 block mb-1">Community</span>
+                  <span className="text-lg font-bold text-primary-900">5,000+ Alumni</span>
                 </div>
               </div>
             </div>
-          </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="grid grid-cols-2 gap-6"
-          >
-            {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="p-8 rounded-3xl bg-gray-50 border border-gray-100 text-center hover:shadow-lg transition-shadow"
-              >
-                <h3 className="text-4xl font-bold text-secondary mb-2 font-outfit">
-                  {stat.value}{stat.suffix}
-                </h3>
-                <p className="text-sm font-medium text-gray-500 uppercase tracking-wider">{stat.label}</p>
-              </div>
-            ))}
-            
-            <div className="col-span-2 relative mt-6 rounded-3xl overflow-hidden h-64 shadow-xl">
+            <div className="relative rounded-2xl overflow-hidden h-80 shadow-xl group">
               <Image
                 src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=1000&auto=format&fit=crop"
-                alt="Classroom"
+                alt="iNihon Modern Classroom"
                 fill
-                className="object-cover"
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-primary/20 z-10" />
+              <div className="absolute inset-0 bg-primary-900/10 mix-blend-multiply" />
             </div>
-          </motion.div>
+          </div>
+
+          <div className="lg:col-span-5 space-y-12 lg:pt-8">
+            <div className="space-y-8">
+              <h4 className="text-sm font-bold uppercase tracking-[0.1em] text-neutral-400">Institutional Impact</h4>
+              <div className="divide-y divide-neutral-100">
+                {stats.map((stat) => (
+                  <div key={stat.label} className="py-8 flex items-baseline gap-6 group">
+                    <span className="text-5xl lg:text-6xl font-black text-primary-900 font-display transition-transform group-hover:scale-110 duration-300 origin-left">
+                      {stat.value}{stat.suffix}
+                    </span>
+                    <div className="flex flex-col">
+                      <span className="text-sm font-bold text-primary-600 uppercase tracking-wider">{stat.label}</span>
+                      <span className="text-xs text-neutral-400 mt-1">Verified annual academic data</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-primary-50 p-8 rounded-2xl border border-primary-100">
+              <p className="text-sm text-primary-900/80 leading-relaxed italic">
+                "We don't just teach grammar. We build the confidence required to navigate Japanese society with precision."
+              </p>
+              <div className="mt-4 flex items-center gap-3">
+                 <div className="w-8 h-8 rounded-full bg-primary-900 flex items-center justify-center text-[10px] font-black text-white">日</div>
+                 <span className="text-xs font-bold text-primary-900">iNihon Academic Board</span>
+              </div>
+            </div>
+          </div>
         </div>
       </Container>
     </section>

@@ -26,15 +26,15 @@ const SectionHeading = ({
   };
 
   return (
-    <div className={cn("mb-12", alignClasses[align], className)}>
+    <div className={cn("mb-12 lg:mb-16", alignClasses[align], className)}>
       <motion.h2
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
-          "text-3xl md:text-4xl font-bold tracking-tight mb-4",
-          light ? "text-white" : "text-primary",
+          "text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4 font-display",
+          light ? "text-white" : "text-primary-900",
         )}
       >
         {title}
@@ -44,10 +44,10 @@ const SectionHeading = ({
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+          transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className={cn(
-            "text-lg max-w-2xl",
-            light ? "text-white/80" : "text-gray-600",
+            "text-base md:text-lg max-w-2xl leading-relaxed",
+            light ? "text-white/80" : "text-neutral-600",
             align === "center" ? "mx-auto" : "",
           )}
         >
@@ -58,10 +58,10 @@ const SectionHeading = ({
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: 0.2 }}
+        transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
-          "h-1 w-20 mt-6 rounded-full origin-left",
-          light ? "bg-white/30" : "bg-secondary",
+          "h-1 w-12 mt-6 origin-left rounded-full",
+          light ? "bg-white/30" : "bg-primary-600",
           align === "center" ? "mx-auto" : "",
         )}
       />
